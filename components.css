@@ -1,0 +1,411 @@
+/* ==========================================================================
+   FileSure Design System — Core UI Primitives & Layout Components
+   Extracted from https://www.filesure.in/
+   Requires: tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Buttons (.fs-btn)
+   -------------------------------------------------------------------------- */
+.fs-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--space-8);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--neutral-0);
+  color: var(--text-primary);
+  font: var(--ts-body-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover) var(--ease-out),
+    border-color var(--motion-hover) var(--ease-out),
+    color var(--motion-hover) var(--ease-out),
+    transform var(--motion-press) var(--ease-out);
+}
+
+.fs-btn:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+}
+
+.fs-btn:focus-visible {
+  box-shadow: var(--shadow-ring);
+  outline: none;
+}
+
+.fs-btn:disabled,
+.fs-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.fs-btn--primary {
+  background: var(--brand);
+  color: var(--neutral-0);
+}
+
+.fs-btn--primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+  text-decoration: none;
+}
+
+.fs-btn--secondary {
+  border-color: var(--border-input);
+}
+
+.fs-btn--secondary:hover:not(:disabled) {
+  background: var(--surface-1);
+  text-decoration: none;
+}
+
+.fs-btn--soft {
+  background: var(--lavender-200);
+  border-color: var(--lavender-400);
+  color: var(--lavender-600);
+}
+
+.fs-btn--soft:hover:not(:disabled) {
+  background: var(--lavender-300);
+  text-decoration: none;
+}
+
+.fs-btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.fs-btn--ghost:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.fs-btn--compact {
+  font: var(--ts-caption-medium);
+}
+
+.fs-btn--large {
+  height: var(--space-10);
+  padding: 0 var(--space-4);
+}
+
+.fs-btn--icon {
+  width: var(--space-8);
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Form Fields (.fs-field)
+   -------------------------------------------------------------------------- */
+.fs-field {
+  box-sizing: border-box;
+  height: var(--space-8);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--neutral-0);
+  color: var(--text-primary);
+  font: var(--ts-body);
+  transition:
+    border-color var(--motion-hover) var(--ease-out),
+    box-shadow var(--motion-hover) var(--ease-out);
+}
+
+.fs-field::placeholder {
+  color: var(--text-hint);
+}
+
+.fs-field:hover:not(:disabled) {
+  border-color: var(--text-hint);
+}
+
+.fs-field:focus,
+.fs-field:focus-visible {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-ring);
+  outline: none;
+}
+
+.fs-field[aria-invalid='true'] {
+  border-color: var(--error-500);
+}
+
+.fs-field:disabled {
+  background: var(--surface-1);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Status Chips / Badges (.fs-chip)
+   -------------------------------------------------------------------------- */
+.fs-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--space-6);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  font: var(--ts-caption-medium);
+  white-space: nowrap;
+}
+
+.fs-chip--success {
+  background: var(--success-tint);
+  color: var(--success-ink);
+}
+
+.fs-chip--error {
+  background: var(--error-tint);
+  color: var(--error-500);
+}
+
+.fs-chip--warning {
+  background: var(--warning-tint);
+  color: var(--rust-500);
+}
+
+.fs-chip--brand {
+  background: var(--lavender-200);
+  color: var(--lavender-600);
+}
+
+/* --------------------------------------------------------------------------
+   Overlays: Popover, Dialog, Scrim, Toast
+   -------------------------------------------------------------------------- */
+.fs-pop {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--neutral-0);
+  box-shadow: var(--shadow-pop);
+  transform-origin: top;
+  animation: fs-pop-in var(--motion-open) var(--ease-out);
+}
+
+.fs-dialog {
+  border-radius: var(--radius-card);
+  background: var(--neutral-0);
+  box-shadow: var(--shadow-dialog);
+  animation: fs-pop-in var(--motion-open) var(--ease-out);
+}
+
+.fs-scrim {
+  background: var(--scrim);
+  animation: fs-fade-in var(--motion-open) var(--ease-out);
+}
+
+.fs-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--ink-bg);
+  color: var(--ink-strong);
+  font: var(--ts-body-medium);
+  box-shadow: var(--shadow-pop);
+  animation: fs-rise-in var(--motion-reveal) var(--ease-out);
+}
+
+.fs-pop.fs-leaving,
+.fs-dialog.fs-leaving {
+  animation: fs-pop-out var(--motion-close) var(--ease-out) forwards;
+}
+
+.fs-scrim.fs-leaving,
+.fs-toast.fs-leaving {
+  animation: fs-fade-out var(--motion-close) var(--ease-out) forwards;
+}
+
+@keyframes fs-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(var(--press-scale));
+  }
+}
+
+@keyframes fs-pop-out {
+  to {
+    opacity: 0;
+    transform: scale(var(--press-scale));
+  }
+}
+
+@keyframes fs-fade-in {
+  0% {
+    opacity: 0;
+  }
+}
+
+@keyframes fs-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fs-rise-in {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sticky Site Header (.fs-header)
+   -------------------------------------------------------------------------- */
+.fs-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.fs-header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 1280px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  min-width: 0;
+}
+
+.fs-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-left: var(--space-1);
+}
+
+.fs-header__nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 30px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  font: var(--ts-header-nav);
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.fs-header__nav-link:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.fs-header__nav-link--active {
+  padding: 0 var(--space-3);
+  background: var(--lavender-tint);
+  color: var(--text-primary);
+}
+
+.fs-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.fs-header__search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--text-muted);
+  font: var(--ts-header-search);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section & Subtle Grid Backdrop (.fs-hero)
+   -------------------------------------------------------------------------- */
+.fs-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--neutral-0);
+  color: var(--text-secondary);
+  font: var(--ts-body);
+}
+
+.fs-hero__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0H0v40' fill='none' stroke='%23e5e7eb' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Data Bands (.fs-card, .fs-band)
+   -------------------------------------------------------------------------- */
+.fs-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4) var(--space-band-x);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--neutral-0);
+  box-shadow: var(--shadow-card);
+}
+
+.fs-band {
+  display: flex;
+  gap: var(--space-band-gap);
+  padding: var(--space-4) var(--space-band-x);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--neutral-0);
+}
+
+.fs-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--lavender-200);
+  color: var(--lavender-600);
+  font: var(--ts-emphasis-semibold);
+}
+
+/* --------------------------------------------------------------------------
+   Dark Ink Footer (.fs-footer)
+   -------------------------------------------------------------------------- */
+.fs-footer {
+  width: 100%;
+  background: var(--ink-bg);
+  color: var(--ink-strong);
+}
+
+.fs-footer a {
+  color: var(--ink-text);
+}
+
+.fs-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8) var(--space-6);
+}

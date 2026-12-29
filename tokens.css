@@ -1,0 +1,321 @@
+/* ==========================================================================
+   FileSure Design System — Design Tokens & Base Styles
+   Extracted from https://www.filesure.in/
+   ========================================================================== */
+
+/* Standalone font import (Geist & Geist Mono via Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Table / Grid Column Widths */
+  --col-date: 112px;
+  --col-status: 160px;
+  --col-money: 128px;
+  --col-price: 96px;
+  --col-id: 100px;
+  --col-count: 80px;
+  --col-form: 96px;
+  --col-w: auto;
+  --col-contact: 225px;
+  --col-contact-credit: 320px;
+
+  /* Brand Palette — Lavender */
+  --lavender-200: #f6eff8;
+  --lavender-300: #f2e7f5;
+  --lavender-400: #e4cee9;
+  --lavender-500: #a860b9;
+  --lavender-600: #864d94;
+  --lavender-tint: #fbebff;
+  --lavender-disabled: #e7cded;
+  --lavender-hover-bg: #fcefff;
+  --brand: var(--lavender-500);
+  --brand-hover: var(--lavender-600);
+
+  /* Accent Palette — Rust / Warm Amber */
+  --rust-200: #f6eee6;
+  --rust-300: #f2e6da;
+  --rust-400: #e4cbb2;
+  --rust-500: #a75707;
+  --rust-600: #864606;
+  --rust-dot: #e07000;
+  --rust-tint: #fff6ed;
+
+  /* Text & Ink Hierarchy */
+  --text-primary: #192839;
+  --text-body: #323232;
+  --text-secondary: #545454;
+  --text-muted: #6b6e78;
+  --text-dim: #6b7280;
+  --text-faint: #777777;
+  --text-note: #8a8d96;
+  --text-quiet: #9ca3af;
+  --text-hint: #a4a4a4;
+  --ink-deep: #101828;
+
+  /* Light Surfaces & Borders */
+  --neutral-0: #ffffff;
+  --bg: #ffffff;
+  --surface-1: #fafafa;
+  --surface-2: #f9fafb;
+  --surface-3: #f2f2f2;
+  --border: #e5e7eb;
+  --border-input: #d1d5db;
+
+  /* Semantic Status Colors */
+  --success-200: #bbf7d0;
+  --success-300: #86efac;
+  --success-400: #4ade80;
+  --success-500: #16a34a;
+  --success-ink: #15803d;
+  --success-badge: #23794b;
+  --success-tint: #ecfdf3;
+
+  --error-500: #de1818;
+  --error-tint: #fef2f2;
+  --error-border: #fecaca;
+
+  --warning-500: #e07000;
+  --warning-tint: #fff6ed;
+
+  /* Chart Colors */
+  --chart-green: #1f8a5b;
+  --chart-green-tint: #1f8a5b1c;
+  --chart-blue: #3563c9;
+  --chart-blue-tint: #3563c91a;
+  --chart-amber: #b26b00;
+  --chart-amber-tint: #b26b001a;
+  --chart-red: #b42318;
+
+  /* Dark / Ink Surface Tokens (Footer, Toasts, Dark Panels) */
+  --ink-bg: #0a0d12;
+  --ink-text: #e2e8f0;
+  --ink-text-dim: #b9c4cf;
+  --ink-text-faint: #8fa0b3;
+  --ink-accent: #c79bd4;
+  --ink-strong: #ffffff;
+  --ink-line: #ffffff29;
+  --ink-line-faint: #ffffff1a;
+  --ink-hover: #ffffff1a;
+  --ink-panel: #ffffff08;
+  --ink-rule: #a860b9b3;
+
+  /* Typography */
+  --font-geist: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-geist-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --type-caption: 12px;
+  --type-caption-lh: 18px;
+  --type-body: 14px;
+  --type-body-lh: 20px;
+  --type-emphasis: 16px;
+  --type-emphasis-lh: 24px;
+  --type-title: 20px;
+  --type-title-lh: 26px;
+  --type-page: 24px;
+  --type-page-lh: 32px;
+  --type-display: 32px;
+  --type-display-lh: 38px;
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+
+  /* Letter Spacing / Tracking */
+  --tracking-tight: -0.01em;
+  --tracking-display: -0.02em;
+  --tracking-band: -0.025em;
+  --tracking-hero-home: -0.03em;
+  --tracking-hero: -0.9px;
+  --tracking-hero-wide: -1.2px;
+  --tracking-hero-phone: -0.8px;
+  --tracking-section-wide: -0.7px;
+  --tracking-section-title: -0.5px;
+  --tracking-cta-wide: -0.6px;
+  --tracking-cta-title: -0.4px;
+  --tracking-stat: -0.3px;
+  --tracking-title: -0.3px;
+  --tracking-figure: -0.3px;
+  --tracking-card-title: -0.2px;
+  --tracking-eyebrow: 0.04em;
+  --tracking-caps-tight: 0.05em;
+  --tracking-pill: 0.05em;
+  --tracking-caps: 0.06em;
+  --tracking-caps-loose: 0.07em;
+  --tracking-eyebrow-wide: 0.07em;
+  --tracking-caps-wide: 0.08em;
+  --tracking-badge: 0.5px;
+  --tracking-chip: 0.6px;
+
+  /* Type Shorthands */
+  --ts-caption: var(--w-regular) var(--type-caption) / var(--type-caption-lh) var(--font-sans);
+  --ts-caption-medium: var(--w-medium) var(--type-caption) / var(--type-caption-lh) var(--font-sans);
+  --ts-caption-semibold: var(--w-semibold) var(--type-caption) / var(--type-caption-lh) var(--font-sans);
+  --ts-caption-bold: var(--w-bold) var(--type-caption) / var(--type-caption-lh) var(--font-sans);
+  --ts-caption-pill: var(--w-medium) var(--type-caption) / 24px var(--font-sans);
+  --ts-caption-pill-semibold: var(--w-semibold) var(--type-caption) / 24px var(--font-sans);
+  --ts-eyebrow: var(--w-semibold) var(--type-caption) / var(--type-body-lh) var(--font-sans);
+
+  --ts-body: var(--w-regular) var(--type-body) / var(--type-body-lh) var(--font-sans);
+  --ts-body-medium: var(--w-medium) var(--type-body) / var(--type-body-lh) var(--font-sans);
+  --ts-body-semibold: var(--w-semibold) var(--type-body) / var(--type-body-lh) var(--font-sans);
+  --ts-body-bold: var(--w-bold) var(--type-body) / var(--type-body-lh) var(--font-sans);
+  --ts-body-relaxed: var(--w-regular) var(--type-body) / 21px var(--font-sans);
+  --ts-body-loose: var(--w-regular) var(--type-body) / 1.5 var(--font-sans);
+  --ts-body-airy: var(--w-regular) var(--type-body) / 1.55 var(--font-sans);
+
+  --ts-emphasis: var(--w-regular) var(--type-emphasis) / var(--type-emphasis-lh) var(--font-sans);
+  --ts-emphasis-medium: var(--w-medium) var(--type-emphasis) / var(--type-emphasis-lh) var(--font-sans);
+  --ts-emphasis-semibold: var(--w-semibold) var(--type-emphasis) / var(--type-emphasis-lh) var(--font-sans);
+  --ts-emphasis-bold: var(--w-bold) var(--type-emphasis) / var(--type-emphasis-lh) var(--font-sans);
+
+  --ts-title: var(--w-regular) var(--type-title) / var(--type-title-lh) var(--font-sans);
+  --ts-title-medium: var(--w-medium) var(--type-title) / var(--type-title-lh) var(--font-sans);
+  --ts-title-semibold: var(--w-semibold) var(--type-title) / var(--type-title-lh) var(--font-sans);
+  --ts-title-bold: var(--w-bold) var(--type-title) / var(--type-title-lh) var(--font-sans);
+
+  --ts-page: var(--w-regular) var(--type-page) / var(--type-page-lh) var(--font-sans);
+  --ts-page-medium: var(--w-medium) var(--type-page) / var(--type-page-lh) var(--font-sans);
+  --ts-page-semibold: var(--w-semibold) var(--type-page) / var(--type-page-lh) var(--font-sans);
+  --ts-page-bold: var(--w-bold) var(--type-page) / var(--type-page-lh) var(--font-sans);
+
+  --ts-display: var(--w-regular) var(--type-display) / var(--type-display-lh) var(--font-sans);
+  --ts-display-semibold: var(--w-semibold) var(--type-display) / var(--type-display-lh) var(--font-sans);
+  --ts-display-bold: var(--w-bold) var(--type-display) / var(--type-display-lh) var(--font-sans);
+  --ts-display-hero: var(--w-semibold) var(--type-display) / 1.08 var(--font-sans);
+  --ts-display-home: var(--w-semibold) 56px / 64px var(--font-sans);
+  --ts-display-home-tablet: var(--w-semibold) 40px / 46px var(--font-sans);
+  --ts-lead-home: var(--w-regular) var(--type-title) / var(--type-page-lh) var(--font-sans);
+
+  --ts-code: var(--w-regular) var(--type-caption) / var(--type-caption-lh) var(--font-mono);
+  --ts-code-medium: var(--w-medium) var(--type-caption) / var(--type-caption-lh) var(--font-mono);
+  --ts-code-semibold: var(--w-semibold) var(--type-caption) / var(--type-caption-lh) var(--font-mono);
+  --ts-code-body: var(--w-regular) var(--type-body) / var(--type-body-lh) var(--font-mono);
+  --ts-kbd: var(--w-medium) var(--type-caption) / 1 var(--font-mono);
+
+  /* Semantic Type Aliases */
+  --ts-header-nav: var(--w-medium) 14px / 21px var(--font-sans);
+  --ts-header-search: var(--w-regular) 13px / 19.5px var(--font-sans);
+  --ts-header-button: var(--w-medium) var(--type-body) / var(--type-body-lh) var(--font-sans);
+  --ts-footer-link: var(--w-regular) 13px / 20px var(--font-sans);
+  --ts-footer-label: var(--w-semibold) 11px / 16px var(--font-sans);
+  --ts-page-title: var(--ts-page-bold);
+  --ts-section-title: var(--ts-title-semibold);
+  --ts-subtitle: var(--ts-emphasis-semibold);
+  --ts-label: var(--ts-caption);
+  --ts-value: var(--ts-caption-medium);
+  --ts-table-header: var(--ts-caption-semibold);
+  --ts-table-cell: var(--ts-caption);
+  --ts-button: var(--ts-body-medium);
+  --ts-button-small: var(--ts-caption-medium);
+  --ts-nav: var(--ts-body-medium);
+  --ts-meta: var(--ts-caption);
+  --ts-chip: var(--ts-caption-medium);
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-band-x: 18px;
+  --space-band-gap: 14px;
+  --search-field-height: 56px;
+  --search-field-height-phone: 48px;
+  --site-header-height: 61px;
+
+  /* Border Radii */
+  --radius-control-base: 6px;
+  --radius-control: var(--radius-control-base);
+  --radius-header-button: 7px;
+  --radius-field: 10px;
+  --radius-card: 14px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Scrims */
+  --shadow-card: 0 2px 20px 0 #0000000a;
+  --shadow-ring: 0 0 0 3px var(--lavender-300);
+  --shadow-pop: 0 8px 28px 0 #1018281a;
+  --shadow-page: 0 8px 24px #1018281f;
+  --shadow-thumb: 0 2px 8px #19283924;
+  --shadow-dialog: 0 20px 60px #10182838;
+  --shadow-segment: 0 1px 2px #1018281a;
+  --shadow-sheet: 0 -8px 40px #1018282e;
+  --shadow-lift: 0 8px 24px #10182814, 0 1px 2px #1018280f;
+  --shadow-paper: 0 16px 40px #10182824;
+
+  --scrim: #19283966;
+  --scrim-spot: #192839a3;
+  --scrim-sheet: #1928393d;
+  --scrim-strong: #000000e0;
+
+  /* Gradients */
+  --gradient-stage-neutral: linear-gradient(160deg, var(--surface-1) 0%, var(--border) 100%);
+  --gradient-stage-us: linear-gradient(160deg, var(--lavender-200) 0%, var(--rust-tint) 100%);
+
+  /* Focus & Motion */
+  --focus-ring: 2px solid var(--brand);
+  --motion-press: 0.1s;
+  --motion-hover: 0.12s;
+  --motion-open: 0.18s;
+  --motion-close: 0.12s;
+  --motion-move: 0.2s;
+  --motion-reveal: 0.24s;
+  --motion-sheet: 0.32s;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --press-scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-press: 1ms;
+    --motion-hover: 1ms;
+    --motion-open: 1ms;
+    --motion-close: 1ms;
+    --motion-move: 1ms;
+    --motion-reveal: 1ms;
+    --motion-sheet: 1ms;
+    --press-scale: 1;
+  }
+}
+
+/* ==========================================================================
+   Base Reset & Global Elements
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: var(--type-body-lh);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--lavender-600);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
