@@ -19,6 +19,25 @@ function StatusChip({ item }: { item: CheckResultItem }) {
 }
 
 export function ResultRow({ item, isActive, onSelect, onApplyFix }: ResultRowProps) {
+  const cinBoxes = item.decodedCin
+    ? [
+        { title: 'Listing status', value: item.decodedCin.listing.code },
+        { title: 'Industry code', value: item.decodedCin.industryCode },
+        { title: 'State', value: item.decodedCin.state.code },
+        { title: 'Incorporated', value: item.decodedCin.year },
+        { title: 'Company type', value: item.decodedCin.companyType.code },
+        { title: 'Registration no.', value: item.decodedCin.registrationNumber },
+      ]
+    : null;
+
+  const llpinBoxes = item.decodedLlpin
+    ? [
+        { title: 'Prefix', value: item.decodedLlpin.prefix },
+        { title: 'Separator', value: '-' },
+        { title: 'Registration no.', value: item.decodedLlpin.number },
+      ]
+    : null;
+
   return (
     <article
       className={`app-result-row ${isActive ? 'app-result-row--active' : ''}`}
@@ -51,23 +70,49 @@ export function ResultRow({ item, isActive, onSelect, onApplyFix }: ResultRowPro
       </div>
 
       <div className="app-details-list">
-        {item.decodedCin && (
-          <div className="app-decoded-pills">
-            <span className="fs-chip">{item.decodedCin.listing.label}</span>
-            <span className="fs-chip">
-              {item.decodedCin.state.code} · {item.decodedCin.state.name}
-            </span>
-            <span className="fs-chip">{item.decodedCin.year}</span>
-            <span className="fs-chip">
-              {item.decodedCin.companyType.code} · {item.decodedCin.companyType.label}
-            </span>
-          </div>
+        {cinBoxes && (
+          <>
+            <div className="app-segment-boxes">
+              {cinBoxes.map((box, idx) => (
+                <span
+                  key={idx}
+                  className="app-segment-box app-segment-box--compact"
+                  title={box.title}
+                >
+                  {box.value}
+                </span>
+              ))}
+            </div>
+            <div className="app-decoded-pills">
+              <span className="fs-chip">{item.decodedCin!.listing.label}</span>
+              <span className="fs-chip">
+                {item.decodedCin!.state.name} ({item.decodedCin!.state.code})
+              </span>
+              <span className="fs-chip">Year {item.decodedCin!.year}</span>
+              <span className="fs-chip">{item.decodedCin!.companyType.label}</span>
+            </div>
+          </>
         )}
-        {item.decodedLlpin && (
-          <div className="app-decoded-pills">
-            <span className="fs-chip">LLPIN (no state or year encoded)</span>
-          </div>
+
+        {llpinBoxes && (
+          <>
+            <div className="app-segment-boxes">
+              {llpinBoxes.map((box, idx) => (
+                <span
+                  key={idx}
+                  className="app-segment-box app-segment-box--compact"
+                  title={box.title}
+                >
+                  {box.value}
+                </span>
+              ))}
+            </div>
+            <div className="app-decoded-pills">
+              <span className="fs-chip">LLPIN (no state or year encoded)</span>
+            </div>
+          </>
         )}
+
         {item.issues.map((issue, idx) => (
           <p
             key={idx}
