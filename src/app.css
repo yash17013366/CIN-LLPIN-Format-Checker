@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Bulk CIN / LLPIN Checker — App Layout & Component Styles
+   Uses only design tokens from tokens.css and primitives from components.css.
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-1);
+  color: var(--text-body);
+  overflow-x: hidden;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font: var(--ts-subtitle);
+  letter-spacing: var(--tracking-title);
+  white-space: nowrap;
+}
+
+.app-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  background: var(--brand);
+  color: var(--neutral-0);
+  font: var(--ts-caption-bold);
+}
+
+.app-header__subtitle {
+  color: var(--text-muted);
+  font: var(--ts-caption);
+  white-space: nowrap;
+}
+
+/* Main workspace */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Compact Intro Strip */
+.app-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.app-intro__title {
+  margin: 0;
+  color: var(--text-primary);
+  font: var(--ts-title-bold);
+  letter-spacing: var(--tracking-title);
+}
+
+.app-intro__desc {
+  margin: 0;
+  color: var(--text-muted);
+  font: var(--ts-caption);
+}
+
+/* Two-Pane Workspace (stacked < 1024px, side-by-side >= 1024px) */
+.app-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Input Card & Synchronized Gutter Editor */
+.app-input-card {
+  gap: var(--space-3);
+  flex: 1;
+  min-height: 0;
+}
+
+.app-input-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.app-input-label {
+  color: var(--text-primary);
+  font: var(--ts-body-semibold);
+}
+
+.app-input-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-editor {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-height: 220px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--neutral-0);
+  overflow: hidden;
+  transition:
+    border-color var(--motion-hover) var(--ease-out),
+    box-shadow var(--motion-hover) var(--ease-out);
+}
+
+.app-editor:hover {
+  border-color: var(--text-hint);
+}
+
+.app-editor:focus-within {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-ring);
+}
+
+/* Gutter and textarea MUST share identical font, size, line-height, and top padding */
+.app-gutter {
+  margin: 0;
+  padding: 12px 8px 32px 10px;
+  min-width: 44px;
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+  color: var(--text-quiet);
+  font-family: var(--font-mono);
+  font-size: var(--type-body);
+  font-weight: var(--w-regular);
+  line-height: 21px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  white-space: pre;
+  box-sizing: border-box;
+}
+
+.app-textarea {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  min-height: 220px;
+  padding: 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--type-body);
+  font-weight: var(--w-regular);
+  line-height: 21px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  resize: vertical;
+  overflow: auto;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.app-textarea::placeholder {
+  color: var(--text-hint);
+}
+
+.app-input-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font: var(--ts-caption);
+}
+
+/* Right Pane: Fixed Controls + Scrollable Results */
+.app-results-pane {
+  gap: var(--space-3);
+}
+
+.app-summary-band {
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  flex-shrink: 0;
+}
+
+.app-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-filter-btn {
+  border: 1px solid var(--border);
+  background: var(--neutral-0);
+  color: var(--text-secondary);
+  cursor: pointer;
+  height: 30px;
+  padding: 0 var(--space-3);
+  font: var(--ts-caption-medium);
+  transition:
+    background-color var(--motion-hover) var(--ease-out),
+    border-color var(--motion-hover) var(--ease-out),
+    color var(--motion-hover) var(--ease-out);
+}
+
+.app-filter-btn:hover {
+  border-color: var(--border-input);
+  background: var(--surface-2);
+}
+
+.app-filter-btn--active {
+  border-color: var(--brand);
+  background: var(--lavender-200);
+  color: var(--lavender-600);
+}
+
+.app-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-search-field {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Compact Results List */
+.app-results-card {
+  padding: 0;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-virtual-viewport {
+  flex: 1;
+  min-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.app-result-row {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  background: var(--neutral-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color var(--motion-hover) var(--ease-out),
+    border-color var(--motion-hover) var(--ease-out);
+}
+
+.app-result-row:hover {
+  background: var(--surface-1);
+}
+
+.app-result-row--active {
+  background: var(--lavender-200);
+  border-left-color: var(--brand);
+}
+
+.app-result-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.app-result-row__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 1;
+}
+
+.app-result-row__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.app-line-num {
+  color: var(--text-muted);
+  font: var(--ts-code);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.app-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.app-decoded-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.app-issue-text {
+  margin: 0;
+  font: var(--ts-caption);
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+.app-issue-text--error {
+  color: var(--error-500);
+}
+
+.app-issue-text--warning {
+  color: var(--rust-500);
+}
+
+/* Token Character Highlighting */
+.app-token {
+  font: var(--ts-code-medium);
+  color: var(--text-primary);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.02em;
+}
+
+.app-token-char--error {
+  background: var(--error-tint);
+  color: var(--error-500);
+  border-bottom: 2px solid var(--error-500);
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: var(--w-semibold);
+}
+
+.app-token-char--warning {
+  background: var(--warning-tint);
+  color: var(--rust-500);
+  border-bottom: 2px solid var(--warning-500);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Empty State & Cheatsheet */
+.app-empty-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.app-cheatsheet-title {
+  margin: 0;
+  color: var(--text-primary);
+  font: var(--ts-emphasis-semibold);
+}
+
+.app-cheatsheet-code {
+  font: var(--ts-code-semibold);
+  color: var(--lavender-600);
+  background: var(--lavender-200);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  display: inline-block;
+  width: fit-content;
+}
+
+.app-cheatsheet-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--text-secondary);
+  font: var(--ts-caption);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.app-empty-filter {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+}
+
+/* Toast */
+.app-toast-wrap {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: 80;
+}
+
+/* Side-by-Side Desktop Layout (>= 1024px) */
+@media (min-width: 1024px) {
+  .app-shell {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .app-main {
+    flex: 1;
+    overflow: hidden;
+    padding: var(--space-3) var(--space-6) var(--space-4);
+  }
+
+  .app-workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-4);
+    overflow: hidden;
+  }
+
+  .app-pane {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .app-textarea {
+    resize: none;
+  }
+
+  .app-results-pane {
+    overflow: hidden;
+  }
+
+  .app-virtual-viewport {
+    min-height: 0;
+  }
+
+  .app-empty-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone (< 768px) */
+@media (max-width: 767px) {
+  .fs-header__bar {
+    padding: 0 var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .app-header__subtitle {
+    display: none;
+  }
+
+  .app-main {
+    padding: var(--space-3) var(--space-3) var(--space-6);
+  }
+
+  .app-filter-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: var(--space-1);
+  }
+
+  .app-filter-btn {
+    flex-shrink: 0;
+    height: 36px;
+  }
+
+  .app-toolbar-actions {
+    width: 100%;
+  }
+
+  .app-search-field {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+  }
+
+  .app-toast-wrap {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
