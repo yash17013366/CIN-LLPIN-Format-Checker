@@ -214,9 +214,8 @@ export function App() {
             <span className="app-brand__mark" aria-hidden="true">
               FS
             </span>
-            <span>FileSure</span>
+            <span>FileSure CIN Checker</span>
           </div>
-          <span className="app-header__subtitle">Bulk CIN / LLPIN Format Checker</span>
           <div className="fs-header__right">
             <span className="fs-chip fs-chip--brand">100% Client-Side</span>
           </div>
@@ -225,7 +224,7 @@ export function App() {
 
       <main className="app-main">
         <div className="app-intro">
-          <h1 className="app-intro__title">Bulk CIN &amp; LLPIN Format Checker</h1>
+          <h1 className="app-intro__title">Bulk CIN &amp; LLPIN Checker for CAs</h1>
           <p className="app-intro__desc">
             Checked locally in your browser. Pasted data never leaves this device.
           </p>
@@ -304,7 +303,7 @@ export function App() {
           {/* Right Pane: Fixed Controls + Scrollable Results */}
           <div className="app-pane app-results-pane">
             {summary.nonBlankCount === 0 ? (
-              <EmptyState onLoadSample={handleLoadSample} />
+              <EmptyState />
             ) : (
               <>
                 <section className="fs-band app-summary-band" aria-label="Summary and filters">
