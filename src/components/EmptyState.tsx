@@ -1,63 +1,78 @@
-interface EmptyStateProps {
-  onLoadSample: () => void;
-}
+const CIN_SEGMENTS = ['L', '17110', 'MH', '1973', 'PLC', '019786'];
+const CIN_ROWS = [
+  { label: 'Listing status', value: 'Listed' },
+  { label: 'Industry code', value: '17110' },
+  { label: 'State', value: 'Maharashtra' },
+  { label: 'Incorporated', value: '1973' },
+  { label: 'Company type', value: 'Public Limited Company' },
+  { label: 'Registration no.', value: '019786' },
+];
 
-export function EmptyState({ onLoadSample }: EmptyStateProps) {
+const LLPIN_SEGMENTS = ['AAA', '-', '1234'];
+const LLPIN_ROWS = [
+  { label: 'Prefix', value: 'AAA (3 letters)' },
+  { label: 'Separator', value: '-' },
+  { label: 'Registration no.', value: '1234 (4 digits)' },
+];
+
+export function EmptyState() {
   return (
-    <section className="app-empty-grid" aria-label="Format guide">
-      <div className="fs-card">
-        <h2 className="app-cheatsheet-title">CIN Format (21 characters)</h2>
-        <code className="app-cheatsheet-code">U 74999 MH 2020 PTC 123456</code>
-        <ul className="app-cheatsheet-list">
-          <li>
-            <strong>Pos 1:</strong> Listing status (<code>L</code> Listed or <code>U</code> Unlisted)
-          </li>
-          <li>
-            <strong>Pos 2–6:</strong> 5-digit NIC industry code
-          </li>
-          <li>
-            <strong>Pos 7–8:</strong> 2-letter State / RoC code (e.g. <code>MH</code>, <code>DL</code>, <code>KA</code>)
-          </li>
-          <li>
-            <strong>Pos 9–12:</strong> 4-digit incorporation year (1850–present)
-          </li>
-          <li>
-            <strong>Pos 13–15:</strong> Company type (<code>PTC</code>, <code>PLC</code>, <code>OPC</code>, <code>NPL</code>, etc.)
-          </li>
-          <li>
-            <strong>Pos 16–21:</strong> 6-digit RoC registration number
-          </li>
-        </ul>
+    <section className="app-empty-grid" aria-label="Format breakdown">
+      <div className="fs-card app-breakdown-card">
+        <div className="app-breakdown-header">
+          <h2 className="app-breakdown-title">CIN Format breakdown</h2>
+        </div>
+
+        <div className="app-segment-boxes" aria-label="CIN segments">
+          {CIN_SEGMENTS.map((seg, idx) => (
+            <span key={idx} className="app-segment-box">
+              {seg}
+            </span>
+          ))}
+        </div>
+
+        <div className="app-breakdown-rows">
+          {CIN_ROWS.map((row) => (
+            <div key={row.label} className="app-breakdown-row">
+              <span className="app-breakdown-label">
+                <span className="app-breakdown-dot" aria-hidden="true" />
+                {row.label}
+              </span>
+              <span className="app-breakdown-value">{row.value}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="fs-card">
-        <h2 className="app-cheatsheet-title">LLPIN Format (8 characters)</h2>
-        <code className="app-cheatsheet-code">AAA - 1234</code>
-        <ul className="app-cheatsheet-list">
-          <li>
-            <strong>Pos 1–3:</strong> 3 uppercase letters (<code>A–Z</code>)
-          </li>
-          <li>
-            <strong>Pos 4:</strong> Hyphen (<code>-</code>)
-          </li>
-          <li>
-            <strong>Pos 5–8:</strong> 4 digits (<code>0–9</code>)
-          </li>
-          <li>
+      <div className="fs-card app-breakdown-card">
+        <div className="app-breakdown-header">
+          <h2 className="app-breakdown-title">LLPIN Format breakdown</h2>
+        </div>
+
+        <div className="app-segment-boxes" aria-label="LLPIN segments">
+          {LLPIN_SEGMENTS.map((seg, idx) => (
+            <span key={idx} className="app-segment-box">
+              {seg}
+            </span>
+          ))}
+        </div>
+
+        <div className="app-breakdown-rows">
+          {LLPIN_ROWS.map((row) => (
+            <div key={row.label} className="app-breakdown-row">
+              <span className="app-breakdown-label">
+                <span className="app-breakdown-dot" aria-hidden="true" />
+                {row.label}
+              </span>
+              <span className="app-breakdown-value">{row.value}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="app-breakdown-footer">
+          <span className="app-breakdown-note">
             LLPINs do not encode state or incorporation year.
-          </li>
-          <li>
-            This tool checks format structure only, never whether a company exists on MCA.
-          </li>
-        </ul>
-        <div>
-          <button
-            type="button"
-            className="fs-btn fs-btn--soft"
-            onClick={onLoadSample}
-          >
-            Load sample batch
-          </button>
+          </span>
         </div>
       </div>
     </section>
