@@ -288,7 +288,9 @@ export function App() {
               </div>
 
               <div className="app-input-footer">
-                <span>Checks format structure only; does not verify MCA existence.</span>
+                <span className="app-note-warning">
+                  NOTE: Checks format structure only; does not verify MCA existence.
+                </span>
                 <span>
                   {summary.nonBlankCount.toLocaleString()} entr
                   {summary.nonBlankCount === 1 ? 'y' : 'ies'}
