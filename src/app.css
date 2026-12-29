@@ -200,6 +200,11 @@
   font: var(--ts-caption);
 }
 
+.app-note-warning {
+  color: var(--error-500);
+  font-weight: var(--w-bold);
+}
+
 /* Right Pane: Fixed Controls + Scrollable Results */
 .app-results-pane {
   gap: var(--space-3);
@@ -443,21 +448,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: 6px;
 }
 
 .app-segment-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 12px;
+  padding: 5px 8px;
   border-radius: var(--radius-control);
   background: var(--lavender-200);
   border: 1px solid var(--lavender-400);
   color: var(--lavender-600);
-  font: var(--ts-code-body);
-  font-weight: var(--w-semibold);
-  letter-spacing: 0.03em;
+  font: var(--ts-code-semibold);
+  letter-spacing: 0.02em;
 }
 
 .app-segment-box--compact {
