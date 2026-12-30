@@ -1,43 +1,39 @@
-# Prompt 4 — Map every test case and build the UI
+## **04 — Validation Engine**
 
-## User prompt
+### **Prompt**
 
-Before the UI, Section 8 has 40 cases but Vitest shows 33 tests. Give me a table mapping each case number to its test name. Add tests for missing or partly covered cases. If one fails, fix the code, not the expected result, unless the specification is wrong; tell me first.
+now i want to focus on the actual cin and llpin validation engine, help me think through the parsing and validation logic carefully, the application should handle lowercase inputs, leading and trailing spaces, duplicate entries, blank lines, malformed identifiers, unknown state codes and unsupported company type codes, it should provide exact explanations for invalid inputs instead of simply returning invalid, also make sure valid format and suspicious combinations are treated differently so that useful warnings do not incorrectly reject an otherwise structurally valid identifier
 
-Then build the UI according to `SPEC.md` Sections 6 and 7:
-- Use the variables and `.fs-*` classes from `tokens.css` and `components.css`. Do not edit those files.
-- Keep parsing and validation out of React; call `src/core`.
-- Make the first-time experience clear, with an input, Load sample and plain-English errors.
-- Highlight the exact wrong characters inside each invalid identifier.
-- "Apply fix" should update only that entry and preserve the rest of the pasted input.
-- Summary chips should filter results.
-- At 360px, use cards and avoid sideways scrolling.
-- Debounce and virtualise 5,000-line results. Use a Web Worker only if needed.
-- Run tests, typecheck and production build. Show real output.
-- Check empty, sample, all-invalid, very-long-line and 5,000-line states at 360px and 1440px.
-- Commit and stop for review. Do not deploy yet.
+### **ChatGPT Answer**
 
-## Assistant response
+Build the validation engine around one core principle: **an identifier can be structurally valid, semantically suspicious, or genuinely invalid — these must be three different outcomes.**
 
-Mapped all 40 specification cases to named Vitest tests and expanded the suite from 33 to 44 tests across six files.
+**1. Validation pipeline**
+1. Raw input (preserve original text and 1-based line number)
+2. Normalization (trim outer whitespace, uppercase, preserve internal spaces/punctuation)
+3. Input classification (CIN, LLPIN, or UNKNOWN)
+4. Parsing (extract components only when length allows)
+5. Structural validation (length, character positions)
+6. Semantic validation (state codes, year bounds, company types, reference data)
+7. Warnings and batch-level duplicate detection
+8. Structured result (`VALID`, `VALID_WITH_WARNINGS`, `INVALID`, `UNCLASSIFIED`)
 
-Coverage included:
-- CIN and LLPIN valid formats and component decoding.
-- Leading-zero handling.
-- Normalisation and blank-line numbering.
-- Exact-position errors and multiple simultaneous errors.
-- Missing/wrong LLPIN separators.
-- O/0 and whitespace correction suggestions.
-- Listing/type contradictions and duplicate detection.
-- Empty input and a 5,000-line batch.
-- New and legacy state/RoC codes and year boundaries.
-- Messy paste and CSV formula-injection protection.
+**2. CIN parsing & validation**
+Don't rely solely on a regex like `^[LU][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$` — perform component-level checks so an invalid state code or unsupported company type gets a specific error message. Check:
+- Listing status (`L` or `U`)
+- Industry code (5 numeric digits)
+- State code (explicit reference map, rejecting unknown codes like `ZZ`)
+- Incorporation year (4 digits, not `0000`, not in the future)
+- Company type (controlled dictionary; distinguish confirmed invalid vs missing from an incomplete dataset)
+- Registration number (6 numeric digits, preserved as a string)
 
-Built the React UI as a presentation layer over `src/core`, including highlighted invalid characters, per-entry Apply fix, summary filters, sample input, copy and CSV export actions, and virtualised results.
+**3. LLPIN parsing & validation**
+Keep independent of CIN. Validate 3 letters + hyphen + 4 digits (e.g., `AAA-1234`), rejecting `AA1234`, `AAAA1234`, `123AAAA`, `AAA12A4`, `AAA 1234`. Never extract state, year, or company type from an LLPIN.
 
-The reported verification was:
-- Vitest: 44 tests passed across 6 files.
-- TypeScript typecheck: passed.
-- Vite production build: passed.
+**4. Errors vs warnings & duplicate detection**
+- **Errors:** Incorrect length, invalid character position, invalid listing indicator, unknown state code, future year, invalid company type.
+- **Warnings:** Incomplete reference data, unusual but structurally possible combinations (avoid inventing legal restrictions without a documented rule).
+- **Duplicates:** Compare normalized identifiers at the batch level, preserve all occurrences with original line numbers, and reference the first matching line without overwriting format status.
 
-The automated browser check could not connect to Chrome because the remote-debugging endpoint was unavailable. This was recorded as a limitation rather than claiming screenshots had been captured.
+**5. Standardised result types & test checklist**
+Use structured `ValidationIssue` objects (`code`, `severity`, `field`, `message`, `actual`, `expected`) so messages are centralized rather than scattered in React components. Verify all 14 core cases (lowercase, outer spaces, blank lines, duplicates, malformed 21-char CIN, unknown state, unsupported company type, future year, leading zeros, hyphenated LLPIN, malformed LLPIN, independent batch processing, unknown identifier) before connecting React.
